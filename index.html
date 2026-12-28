@@ -132,26 +132,38 @@
   .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
   .fcard {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px 22px; transition: transform .18s, box-shadow .18s, border-color .18s;
+    overflow: hidden; transition: transform .18s, box-shadow .18s, border-color .18s;
+    display: flex; flex-direction: column;
   }
   .fcard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(10,26,47,.10); border-color: #bfd6e6; }
+  .fcard .thumb { height: 150px; overflow: hidden; background: #0b2545; }
+  .fcard .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .fcard:hover .thumb img { transform: scale(1.06); }
+  .fcard .content { padding: 18px 20px 22px; flex: 1; }
   .fcard .ico {
-    width: 42px; height: 42px; border-radius: 10px; margin-bottom: 14px;
-    display: grid; place-items: center; font-size: 20px;
+    width: 36px; height: 36px; border-radius: 9px; margin-bottom: 12px;
+    display: grid; place-items: center; font-size: 18px;
     background: linear-gradient(135deg, rgba(22,160,133,.16), rgba(29,111,165,.14));
   }
   .fcard h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
   .fcard p { margin: 0; font-size: 14px; color: var(--muted); }
 
   /* ---------- Applications ---------- */
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
   .app {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px; display: flex; gap: 14px; align-items: flex-start;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .18s, box-shadow .18s;
   }
-  .app .emoji { font-size: 22px; line-height: 1; }
+  .app:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(10,26,47,.10); }
+  .app .thumb { height: 130px; overflow: hidden; background: #0b2545; }
+  .app .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .app:hover .thumb img { transform: scale(1.06); }
+  .app .text { padding: 16px 18px 18px; }
   .app h4 { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
   .app p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .about-banner { border-radius: var(--radius); overflow: hidden; margin-bottom: 30px; height: 240px; }
+  .about-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* ---------- Mission / about ---------- */
   .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
@@ -273,24 +285,32 @@
     </div>
     <div class="grid4">
       <div class="fcard">
-        <div class="ico">🌊</div>
+        <div class="thumb"><img src="assets/research-harvesting.jpg" alt="Energy harvesting" loading="lazy"></div>
+        <div class="content">
         <h3>Energy harvesting</h3>
         <p>Converting wave, tidal, thermal and salinity gradients into usable electricity for long-endurance marine platforms.</p>
+        </div>
       </div>
       <div class="fcard">
-        <div class="ico">⚡</div>
+        <div class="thumb"><img src="assets/research-conversion.jpg" alt="Energy conversion" loading="lazy"></div>
+        <div class="content">
         <h3>Energy conversion</h3>
         <p>High-efficiency power conversion, power management and interface electronics tailored to harsh marine environments.</p>
+        </div>
       </div>
       <div class="fcard">
-        <div class="ico">🔋</div>
+        <div class="thumb"><img src="assets/research-storage.jpg" alt="Energy storage" loading="lazy"></div>
+        <div class="content">
         <h3>Energy storage</h3>
         <p>Durable battery and storage architectures for deep-sea and uncrewed platforms, balancing energy density, safety and longevity.</p>
+        </div>
       </div>
       <div class="fcard">
-        <div class="ico">🧠</div>
+        <div class="thumb"><img src="assets/research-control.jpg" alt="System control" loading="lazy"></div>
+        <div class="content">
         <h3>System control</h3>
         <p>Intelligent energy management and control strategies that adapt to mission profiles, load demand and environmental conditions.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -305,10 +325,22 @@
       <p>Our research targets the platforms that operate where grid power cannot reach.</p>
     </div>
     <div class="apps">
-      <div class="app"><span class="emoji">🚤</span><div><h4>Surface vessels</h4><p>Efficient, cruise-stable power for long-duration surface missions.</p></div></div>
-      <div class="app"><span class="emoji">🤿</span><div><h4>Underwater vehicles</h4><p>Autonomous power and energy management for AUVs.</p></div></div>
-      <div class="app"><span class="emoji">🌐</span><div><h4>Deep-sea explorers</h4><p>Reliable energy under high pressure and extreme cold.</p></div></div>
-      <div class="app"><span class="emoji">🛟</span><div><h4>Rescue vehicles</h4><p>Rapid-response, fault-tolerant power for safety-critical operations.</p></div></div>
+      <div class="app">
+        <div class="thumb"><img src="assets/app-surface-vessel.jpg" alt="Surface vessels" loading="lazy"></div>
+        <div class="text"><h4>Surface vessels</h4><p>Efficient, cruise-stable power for long-duration surface missions.</p></div>
+      </div>
+      <div class="app">
+        <div class="thumb"><img src="assets/app-auv.jpg" alt="Underwater vehicles" loading="lazy"></div>
+        <div class="text"><h4>Underwater vehicles</h4><p>Autonomous power and energy management for AUVs.</p></div>
+      </div>
+      <div class="app">
+        <div class="thumb"><img src="assets/app-deepsea.jpg" alt="Deep-sea explorers" loading="lazy"></div>
+        <div class="text"><h4>Deep-sea explorers</h4><p>Reliable energy under high pressure and extreme cold.</p></div>
+      </div>
+      <div class="app">
+        <div class="thumb"><img src="assets/app-rescue.jpg" alt="Rescue vehicles" loading="lazy"></div>
+        <div class="text"><h4>Rescue vehicles</h4><p>Rapid-response, fault-tolerant power for safety-critical operations.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -319,6 +351,9 @@
     <div class="sec-head">
       <div class="kicker">About</div>
       <h2>What we do</h2>
+    </div>
+    <div class="about-banner">
+      <img src="assets/hero-ocean.jpg" alt="Open ocean at golden hour">
     </div>
     <div class="about-grid">
       <div>
